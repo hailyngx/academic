@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400&display=swap');
+
+* {
+	font-family: 'Open Sans', sans-serif;
+	font-weight: 300;
+}
+
+body {
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding: 2rem 1.5rem;
+	line-height: 1.5;
+}
+
+main {
+	max-width: 560px;
+	width: 100%;
+}
+
+h1, h2 {
+	color: #314D1C;
+}
+
+b {
+	font-weight: 400;
+}
+
+a:link, a:visited {
+	text-decoration: none;
+	color: #314D1C;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+nav {
+	margin-bottom: 1.5rem;
+}
+
+nav a[aria-current="page"] {
+	font-weight: 400;
+}
+
+.intro {
+	display: flex;
+	gap: 1.75rem;
+	align-items: flex-start;
+}
+
+.intro p {
+	margin-top: 0;
+}
+
+.portrait {
+	width: 180px;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+	object-position: 50% 30%;
+	border-radius: 4px;
+	flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+	.intro {
+		flex-direction: column;
+	}
+
+	.portrait {
+		width: 160px;
+	}
+}
+
+.entry {
+	margin-bottom: 1.25rem;
+}
+
+ul {
+	padding-left: 1.1rem;
+}
+
+li {
+	margin-bottom: 0.4rem;
+}

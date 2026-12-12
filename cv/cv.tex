@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{1.1em}{0.6em}
+\titleformat{\subsection}{\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0.4em}{0.1em}
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.15em, topsep=0.25em, after=\vspace{0.5em}}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2 \\
+  \textit{#3} \hfill #4 \par\vspace{0.15em}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Ly (Haily) Nguyen} \\[0.4em]
+  \href{mailto:hailynguyen149@gmail.com}{hailynguyen149@gmail.com} \quad $\cdot$ \quad
+  \href{https://linkedin.com/in/haily-nguyen}{linkedin.com/in/haily-nguyen}
+\end{center}
+
+\section{Education}
+\entry{Dartmouth College, Thayer School of Engineering}{2021 -- 2025}{B.E., Computer Science; Minor in Human-Centered Design}{Hanover, NH}
+GPA: 3.93/4.00. Six-time Merit Citation recipient (top 2.4\%).\\
+Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Accepted at ACM SIGKDD 2024.
+
+\section{Professional Experience}
+\entry{Nuro}{2025 -- Present}{Software Engineer, AI Platform}{Mountain View, CA}
+Data, compute, and video infrastructure for autonomous-vehicle development and fleet operations.
+
+\subsection{Onboard data capture on next-generation compute}
+\begin{itemize}
+  \item Led the initial bring-up of the log-snapshot and data-ingestion modules on the dual-Thor compute platform, a prerequisite for the company's primary deployment milestone.
+  \item Designed a shared pre-encoded ingestion path serving both snapshot and blackbox consumers, eliminating a projected 120\,MB/s of redundant PCIe bandwidth.
+  \item Modeled fleet-scale storage growth (median 7.2\,MB per snapshot; up to 11\,TB per month at 1{,}000 vehicles) and developed validation tooling adopted by all onboard module owners.
+\end{itemize}
+
+\subsection{Network measurement and streaming ingestion}
+\begin{itemize}
+  \item Built a network-measurement pipeline (BigQuery, Dataflow, Airflow) and an emulated test environment that identified cellular throttling as a principal risk to fleet deployment.
+  \item Designed a per-camera compressed ring buffer with incremental delivery from cloud storage, achieving first-record latency below 200\,ms within 4\% of the module memory budget.
+  \item Produced connectivity dead-zone maps and network-quality analyses that informed deployment route planning.
+\end{itemize}
+
+\subsection{GPU-accelerated simulation replay}
+\begin{itemize}
+  \item Developed a scheduling and batch-execution layer running 500 scenarios per engine instance in parallel across GPU-backed cloud workers, reducing full regression-sweep time.
+  \item Integrated logged-data replay with simulation and playback infrastructure, enabling machine-learning and autonomy teams to validate model behavior against ground truth.
+\end{itemize}
+
+\subsection{Multi-camera video review system}
+\begin{itemize}
+  \item Designed and deployed a synchronized eight-camera streaming and playback system spanning onboard (C++, Go), cloud (Python, LiveKit), and web components for operator incident review.
+  \item Reduced median segment size sixfold (1.5\,MB to 250\,KB) through root-cause analysis, meeting a constrained uplink budget at approximately 950\,kbps.
+\end{itemize}
+
+\entry{Uber Technologies}{2023 -- 2024}{Software Engineer; Kleiner Perkins Fellow}{San Francisco, CA}
+\begin{itemize}
+  \item Designed concurrent API gateways across four services within a GraphQL re-architecture of the rider application backend, reducing response latency by 70\% at tens of thousands of queries per second.
+\end{itemize}
+
+\entry{Homebase (Y Combinator W21)}{Jun.\ 2022 -- Aug.\ 2022}{Full-Stack Engineering and Operations Intern}{Ho Chi Minh City, Vietnam}
+\begin{itemize}
+  \item Reduced the runtime of the installment-payment calculator by 50\% and automated data workflows for a 20-person operations team.
+\end{itemize}
+
+\section{Research Experience}
+\entry{Empower Lab, Thayer School of Engineering, Dartmouth College}{2021 -- 2025}{Undergraduate Research Fellow}{Hanover, NH}
+\begin{itemize}
+  \item Led user-experience and evaluation design for an AI literacy system, contributing to a manuscript prepared for the ACM CHI Conference on Human Factors in Computing Systems.
+\end{itemize}
+
+\entry{Cottingham Lab, Department of Biological Sciences, Dartmouth College}{2021 -- 2025}{Undergraduate Research Fellow; advised by Kaitlin McDonald}{Hanover, NH}
+\begin{itemize}
+  \item Analyzed approximately 2{,}000 observations of tick distribution and tick-borne disease in the Upper Valley across three control groups and one experimental group.
+\end{itemize}
+
+\entry{The Lauder Institute, University of Pennsylvania}{Apr.\ 2021 -- Jun.\ 2021}{Research Intern; Nominated Project Lead}{Philadelphia, PA}
+\begin{itemize}
+  \item Compiled and analyzed data on more than 500 policy-oriented think tanks and civil-society organizations in Southeast Asia.
+\end{itemize}
+
+\entry{iSEE Vietnam}{Jun.\ 2024 -- Sep.\ 2024}{Communications and Research Intern}{Hanoi, Vietnam}
+\begin{itemize}
+  \item Managed research documentation and translation, and authored public-facing writing on LGBTI rights in support of policy-advocacy programs.
+\end{itemize}
+
+\section{Honors and Awards}
+\begin{itemize}
+  \item Dartmouth Neukom Institute Travel Award and ACM Travel Award, to present at KDD 2024 (Barcelona)
+  \item Neukom Scholar Research Award, Dartmouth College
+  \item Kleiner Perkins Fellow
+  \item Jane Street INSIGHT Program, Quantitative Trading Track
+  \item Google Computer Science Research Mentorship Program (CSRMP)
+  \item Apple Worldwide Developers Conference (WWDC) Invitee
+  \item Uber Career Prep Software Engineering Fellow (5\% acceptance rate)
+  \item Girls Who Code Immersion Program, Google DeepMind, United Kingdom
+  \item Intel International Science and Engineering Fair (ISEF), National Round
+  \item National Chemistry Olympiad
+\end{itemize}
+
+\section{Open-Source Contributions}
+gqlgen (GraphQL server library for Go); Pion WebRTC; LiveKit.
+
+\section{Service and Leadership}
+DALI Lab (Software Developer); Women in Computer Science at Dartmouth; Great Issues Scholars (Mentor); \textit{The Dartmouth} (Data Visualization); Magnuson Center for Entrepreneurship (Student Ambassador).
+
+\end{document}
