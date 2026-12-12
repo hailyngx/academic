@@ -14,7 +14,7 @@ body {
 }
 
 main {
-	max-width: 560px;
+	max-width: 640px;
 	width: 100%;
 }
 
@@ -70,6 +70,21 @@ nav a[aria-current="page"] {
 	.portrait {
 		width: 160px;
 	}
+}
+
+.news {
+	display: grid;
+	grid-template-columns: 5.5rem 1fr;
+	gap: 0.6rem 1rem;
+	margin: 0;
+}
+
+.news dt {
+	font-weight: 400;
+}
+
+.news dd {
+	margin: 0;
 }
 
 .entry {
