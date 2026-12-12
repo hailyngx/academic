@@ -113,7 +113,8 @@ nav a[aria-current="page"] {
 }
 
 ul {
-	padding-left: 1.1rem;
+	list-style: none;
+	padding-left: 0;
 }
 
 li {
