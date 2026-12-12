@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=0.6in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{titlesec}
@@ -9,14 +9,18 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{1.1em}{0.6em}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
 \titleformat{\subsection}{\normalsize\itshape}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{0.4em}{0.1em}
-\setlist[itemize]{leftmargin=1.2em, itemsep=0.15em, topsep=0.25em, after=\vspace{0.5em}}
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.05em, topsep=0.2em, after=\vspace{0.4em}}
 
 \newcommand{\entry}[4]{%
   \textbf{#1} \hfill #2 \\
   \textit{#3} \hfill #4 \par\vspace{0.15em}}
+\newcommand{\brief}[4]{%
+  \textbf{#1}, \textit{#3} \hfill #2 \par
+  {\leftskip=1.2em #4\par}\vspace{0.4em}}
+\newcommand{\award}[2]{\item #1 \hfill #2}
 
 \begin{document}
 
@@ -26,10 +30,40 @@
   \href{https://linkedin.com/in/haily-nguyen}{linkedin.com/in/haily-nguyen}
 \end{center}
 
+\section{Research Interests}
+Machine learning on graphs, particularly the expressiveness of graph neural networks and the use of large language models for graph-structured problems; interdisciplinary applications of engineering; previously, human--computer interaction and generative AI for healthcare.
+
 \section{Education}
 \entry{Dartmouth College, Thayer School of Engineering}{2021 -- 2025}{B.E., Computer Science}{Hanover, NH}
 GPA: 3.93/4.00. Six-time Merit Citation recipient (top 2.4\%).\\
-Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Accepted at ACM SIGKDD 2024.
+Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Published at ACM SIGKDD 2024 (KDD 2024).
+
+\section{Publications}
+L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Models on Graphs: Can They Count Substructures? In \textit{Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024. Presented in Barcelona, Spain.
+
+\section{Research Experience}
+\entry{Department of Computer Science, Dartmouth College}{2023 -- 2025}{Honors Thesis Researcher; advised by Professor Yujun Yan}{Hanover, NH}
+\begin{itemize}
+  \item Studied the capacity of large language models to reason over graphs, focusing on how structural information encoded in prompts supports substructure counting, a central test of expressiveness in graph learning.
+  \item Investigated the mechanisms by which language models use graph structure, and benchmarked them against graph neural networks on substructure counting, node classification, and graph classification.
+  \item Extended the work to retrieval-augmented generation for transforming medical-textbook content into graph-based representations.
+\end{itemize}
+
+\entry{Jacobson Lab, Geisel School of Medicine, Dartmouth College}{2022 -- 2023}{James O. Freedman Presidential Scholar; advised by Professor Nicholas Jacobson}{Hanover, NH}
+\begin{itemize}
+  \item Contributed to Therabot, a generative-AI therapy chatbot for mental-health assessment and treatment, including back-end development, model tuning, and iterative iOS releases informed by trial-participant feedback.
+\end{itemize}
+
+\entry{Empower Lab, Thayer School of Engineering, Dartmouth College}{2021 -- 2022}{Undergraduate Research Fellow; advised by Professor Liz Murnane}{Hanover, NH}
+\begin{itemize}
+  \item Contributed to a human--computer interaction study of AI-literacy interventions among approximately 100 pre-K children, reviewing literature on socioeconomic factors across more than 30 institutions; led user-experience and evaluation design for the study application, contributing to a manuscript prepared for ACM CHI.
+\end{itemize}
+
+\brief{Cottingham Lab, Biological Sciences, Dartmouth College}{2021 -- 2025}{Undergraduate Research Fellow}{Advised by Kaitlin McDonald. Analyzed approximately 2{,}000 observations of tick distribution and tick-borne disease in the Upper Valley across three control groups and one experimental group.}
+
+\brief{The Lauder Institute, University of Pennsylvania}{Spring 2021}{Research Intern and Nominated Project Lead}{Compiled and analyzed data on more than 500 policy-oriented think tanks and civil-society organizations in Southeast Asia.}
+
+\brief{iSEE Vietnam}{Jun.\ 2024 -- Sep.\ 2024}{Communications and Research Intern}{Managed research documentation and translation, and authored public-facing writing on LGBTI rights in support of policy-advocacy programs.}
 
 \section{Professional Experience}
 \entry{Nuro}{2025 -- Present}{Software Engineer, AI Platform}{Mountain View, CA}
@@ -61,75 +95,54 @@ Data, compute, and video infrastructure for autonomous-vehicle development and f
   \item Reduced median segment size sixfold (1.5\,MB to 250\,KB) through root-cause analysis, meeting a constrained uplink budget at approximately 950\,kbps.
 \end{itemize}
 
-\entry{Nebulock (Bain Capital Ventures Engineering Fellowship)}{2025}{Engineering Fellow}{San Francisco, CA}
-\begin{itemize}
-  \item Contributed to AI agents for automated cyber-threat hunting.
-\end{itemize}
+\brief{Nebulock (Bain Capital Ventures Engineering Fellowship)}{2025}{Engineering Fellow}{Contributed to AI agents for automated cyber-threat hunting.}
 
-\entry{Coverbase}{2025}{Developer}{Remote}
-\begin{itemize}
-  \item Benchmarked AI models for third-party risk-management assessments.
-\end{itemize}
+\brief{Coverbase}{2025}{Developer}{Benchmarked AI models for third-party risk-management assessments.}
 
 \entry{Uber Technologies}{2023 -- 2024}{Software Engineer; Kleiner Perkins Engineering Fellow}{San Francisco, CA}
 \begin{itemize}
-  \item Rider Engineering (2023): developed home-screen experiences with machine-learning personalization ranked by rider profile type; Rider Core Engineering (2024): core flows, components, and frameworks of the Uber app.
-  \item Designed concurrent API gateways across four services within a GraphQL re-architecture of the rider application backend, reducing response latency by 70\% at tens of thousands of queries per second.
+  \item Rider Foundations (2024): contributed to the re-architecture of the rider application backend to GraphQL; automated resolver-stub generation and linting within the Bazel build system, reducing time spent by hundreds of developers by 70\%; merged upstream contributions to gqlgen.
+  \item Rider Engineering Core (2023): personalized the main screens of the Uber app by rider profile type; designed an API spanning four services with concurrent execution and response validation in Go, reducing latency by 70\% at tens of thousands of queries per second; presented the system design to 30 engineers across three organizations.
 \end{itemize}
 
-\entry{Homebase (Y Combinator W21)}{Jun.\ 2022 -- Aug.\ 2022}{Full-Stack Engineering and Operations Intern}{Ho Chi Minh City, Vietnam}
-\begin{itemize}
-  \item Reduced the runtime of the installment-payment calculator by 50\% and automated data workflows for a 20-person operations team.
-\end{itemize}
+\brief{Cinnamon AI}{Jun.\ 2022 -- Sep.\ 2022}{AI Resident}{Classified argumentative elements in student writing with natural-language-processing models (TensorFlow) on a team of five, reaching 95\% accuracy, and presented technical results to country heads from Vietnam and Taiwan.}
 
-\section{Research Experience}
-\entry{Jacobson Lab, Geisel School of Medicine, Dartmouth College}{2022 -- 2023}{James O. Freedman Presidential Scholar; Women in Science Project Research Intern}{Hanover, NH}
-\begin{itemize}
-  \item Contributed to Therabot, a generative-AI therapy chatbot for mental-health treatment.
-\end{itemize}
-
-\entry{Empower Lab, Thayer School of Engineering, Dartmouth College}{2021 -- 2022}{Undergraduate Research Fellow}{Hanover, NH}
-\begin{itemize}
-  \item Led user-experience and evaluation design for an AI literacy system, contributing to a manuscript prepared for the ACM CHI Conference on Human Factors in Computing Systems.
-\end{itemize}
-
-\entry{Cottingham Lab, Department of Biological Sciences, Dartmouth College}{2021 -- 2025}{Undergraduate Research Fellow; advised by Kaitlin McDonald}{Hanover, NH}
-\begin{itemize}
-  \item Analyzed approximately 2{,}000 observations of tick distribution and tick-borne disease in the Upper Valley across three control groups and one experimental group.
-\end{itemize}
-
-\entry{The Lauder Institute, University of Pennsylvania}{Apr.\ 2021 -- Jun.\ 2021}{Research Intern; Nominated Project Lead}{Philadelphia, PA}
-\begin{itemize}
-  \item Compiled and analyzed data on more than 500 policy-oriented think tanks and civil-society organizations in Southeast Asia.
-\end{itemize}
-
-\entry{iSEE Vietnam}{Jun.\ 2024 -- Sep.\ 2024}{Communications and Research Intern}{Hanoi, Vietnam}
-\begin{itemize}
-  \item Managed research documentation and translation, and authored public-facing writing on LGBTI rights in support of policy-advocacy programs.
-\end{itemize}
+\brief{Homebase (Y Combinator W21)}{Jun.\ 2022 -- Aug.\ 2022}{Full-Stack Engineering and Operations Intern}{Reduced the runtime of the installment-payment calculator by 50\% and automated data workflows for a 20-person operations team.}
 
 \section{Honors and Awards}
 \begin{itemize}
-  \item Young Researcher, 12th Heidelberg Laureate Forum, Heidelberg, Germany (2025); one of 200 selected worldwide
-  \item Dartmouth Neukom Institute Travel Award and ACM Travel Award, to present at KDD 2024 (Barcelona)
-  \item Neukom Scholar Research Award, Dartmouth College
-  \item James O. Freedman Presidential Scholar, Dartmouth College (2022)
-  \item Women in Science Project (WISP) Research Internship, Dartmouth College (2022)
-  \item Bain Capital Ventures Engineering Fellow (2025)
-  \item Kleiner Perkins Engineering Fellow (2023)
+  \award{CRA Outstanding Undergraduate Researcher Award, Honorable Mention}{2024 -- 2025}
+  \award{Dartmouth Society of Engineers Prize, Thayer School of Engineering (team award, B.E.\ capstone)}{2025}
+  \award{Young Researcher, 12th Heidelberg Laureate Forum, Heidelberg, Germany; one of 200 selected worldwide}{2025}
+  \award{Bain Capital Ventures Engineering Fellow}{2025}
+  \award{Neukom Institute Travel Award and ACM Travel Award, to present at KDD 2024 in Barcelona}{2024}
+  \award{Grace Hopper Celebration Scholar (2023); Out for Undergrad (O4U) Scholar (2024)}{2023 -- 2024}
+  \award{Kleiner Perkins Engineering Fellow}{2023}
+  \award{Honor List (top 15\% of students), Dartmouth College}{2023}
+  \award{Undergraduate Research Assistantship at Dartmouth (URAD)}{2023}
+  \award{James O.\ Freedman Presidential Scholar, Dartmouth College}{2022 -- 2023}
+  \award{Women in Science Project (WISP) Research Internship, Dartmouth College}{2022}
+  \award{William H.\ Neukom 1964 Scholar Award, Dartmouth College}{2022}
+  \award{Google Computer Science Research Mentorship Program (CSRMP); mentor: Chunjong Park}{2022}
+  \award{Apple Worldwide Developers Conference (WWDC) Invitee, via the Swift Student Challenge}{2022}
+  \award{Dartmouth Class of 1986 and Dickey Center International Internship Funding}{2022}
+  \item Lovelace Research Scholarship, Dartmouth College
+  \item Undergraduate Advising and Research (UGAR) Conference Grant, Dartmouth College
   \item Jane Street INSIGHT Program, Quantitative Trading Track
-  \item Google Computer Science Research Mentorship Program (CSRMP)
-  \item Apple Worldwide Developers Conference (WWDC) Invitee
   \item Uber Career Prep Software Engineering Fellow (5\% acceptance rate)
   \item Girls Who Code Immersion Program, Google DeepMind, United Kingdom
   \item Intel International Science and Engineering Fair (ISEF), National Round
   \item National Chemistry Olympiad
 \end{itemize}
 
+\section{Teaching}
+\textbf{Teaching Assistant}, COSC 50: Software Implementation and Design, Dartmouth College \hfill Fall 2023 \\
+\textbf{Grader}, MATH 11: Multivariable Calculus, Dartmouth College \hfill 2022 -- 2023
+
 \section{Open-Source Contributions}
 gqlgen (GraphQL server library for Go); Pion WebRTC; LiveKit.
 
 \section{Service and Leadership}
-DALI Lab (Software Developer); Women in Computer Science at Dartmouth; Great Issues Scholars (Mentor); \textit{The Dartmouth} (Data Visualization); Magnuson Center for Entrepreneurship (Student Ambassador).
+Irving Institute for Energy and Society (Communications Intern); Dartmouth Center for Social Impact; Magnuson Center for Entrepreneurship (Leadership Board; Student Ambassador); DALI Lab (Software Developer); Women in Computer Science at Dartmouth; Great Issues Scholars (Mentor); \textit{The Dartmouth} (Data Visualization).
 
 \end{document}
