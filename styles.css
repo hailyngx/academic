@@ -72,6 +72,11 @@ nav a[aria-current="page"] {
 	margin: 0;
 }
 
+.intro p.seeking {
+	margin-top: 0.75rem;
+	font-style: italic;
+}
+
 .portrait {
 	width: 150px;
 	contain: size;
