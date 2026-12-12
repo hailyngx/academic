@@ -7,6 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \pagestyle{empty}
+\raggedbottom
 \setlength{\parindent}{0pt}
 \titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
 \titlespacing*{\section}{0pt}{0.8em}{0.45em}
@@ -31,12 +32,12 @@
 \end{center}
 
 \section{Research Interests}
-Machine learning on graphs, including the expressiveness of graph neural networks and the structural reasoning of large language models; data and video infrastructure for physical AI and autonomous systems.
+Machine learning for physical AI: graph-structured and relational reasoning over spatial, temporal, and multimodal sensor data, building on the expressiveness of graph neural networks and the structural reasoning of large language models; evaluation and reliability of foundation models for autonomous and embodied systems; and the data, simulation, and video infrastructure that makes them trustworthy in deployment.
 
 \section{Education}
 \entry{Dartmouth College, Thayer School of Engineering}{2021 -- 2025}{B.E., Computer Science}{Hanover, NH}
 GPA: 3.93/4.00. Six-time Merit Citation recipient (top 2.4\%).\\
-Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Published at ACM SIGKDD 2024 (KDD 2024).
+Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Published at KDD 2024.
 
 \section{Publications}
 L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Models on Graphs: Can They Count Substructures? In \textit{Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024.
@@ -44,19 +45,19 @@ L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Mode
 \section{Research Experience}
 \entry{Department of Computer Science, Dartmouth College}{2023 -- 2025}{Honors Thesis Researcher; advised by Professor Yujun Yan}{Hanover, NH}
 \begin{itemize}
-  \item Studied how large language models use structural information in prompts to count graph substructures, a central test of expressiveness, benchmarking them against graph neural networks on counting and classification tasks; extended the work to retrieval-augmented generation for building graphs from medical-textbook content.
+  \item Studied how large language models use structural information in prompts to count graph substructures, a central test of expressiveness, benchmarking them against graph neural networks on counting and classification tasks; extended the work to retrieval-augmented graph construction from medical texts.
 \end{itemize}
 
 \entry{Jacobson Lab, Geisel School of Medicine, Dartmouth College}{2022 -- 2023}{James O. Freedman Presidential Scholar; advised by Professor Nicholas Jacobson}{Hanover, NH}
 \begin{itemize}
-  \item Contributed to Therabot, a generative-AI therapy chatbot for mental-health treatment, including back-end development, model tuning, and iOS releases.
+  \item Contributed to Therabot, a generative-AI therapy chatbot, through back-end development, model tuning, and iOS releases.
 \end{itemize}
 
 \section{Professional Experience}
 \entry{Nuro}{2025 -- Present}{Software Engineer, AI Platform}{Mountain View, CA}
 \subsection{Real-time video infrastructure}
 \begin{itemize}
-  \item Architected and shipped an on-demand multi-camera streaming and playback platform from prototype to production across onboard (C++, CUDA, Go), cloud (Python, LiveKit, GCS, Firestore), and React/TypeScript web components, delivering synchronized eight-camera clips for operator incident review.
+  \item Architected and shipped an on-demand multi-camera streaming and playback platform from prototype to production across onboard (C++, CUDA, Go), cloud (Python, LiveKit, GCS, Firestore), and React/TypeScript web components, delivering synchronized eight-camera clips for incident review.
   \item Drove the codec architecture through two production pivots (NVENC, VP8, then hardware-accelerated H.264), eliminating redundant onboard encoding and raising GPU utilization above 95\%; reduced median HLS segment size sixfold (1.5\,MB to 250\,KB) to fit a cellular uplink budget of approximately 950\,kbps.
   \item Designed a per-camera compressed ring buffer with incremental delivery from object storage (GCS), achieving sub-200\,ms startup within 4\% of the module memory budget.
 \end{itemize}
@@ -65,7 +66,6 @@ L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Mode
   \item Led the initial bring-up of the real-time communication and log-snapshot modules on the next-generation dual-Thor compute platform, unblocking the company's primary deployment milestone.
   \item Designed a shared pre-encoded H.264 ingestion path for streaming, log-snapshot, and blackbox consumers, eliminating a projected 120\,MB/s of PCIe bandwidth; modeled fleet-scale storage (up to 11\,TB per month at 1{,}000 vehicles) and built validation tooling adopted by all onboard module owners.
   \item Built a network-measurement pipeline (BigQuery, Dataflow, Airflow) and emulated tests that identified cellular throttling as a major fleet-deployment risk; produced dead-zone heatmaps for route planning.
-  \item Partnered with the Connectivity team on cellular bonding and a quality-of-service framework to improve uplink reliability.
 \end{itemize}
 \subsection{Simulation and model-validation tooling}
 \begin{itemize}
@@ -93,7 +93,8 @@ L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Mode
   \award{Grace Hopper Celebration Scholar}{2023}
   \award{James O.\ Freedman Presidential Scholar, Dartmouth College}{2022 -- 2023}
   \award{William H.\ Neukom 1964 Scholar Award; Google CS Research Mentorship Program (CSRMP)}{2022}
-  \item Jane Street INSIGHT (Quantitative Trading); Lovelace Research Scholarship; UGAR Conference Grant
+  \item Jane Street INSIGHT Program, Quantitative Trading Track
+  \item Lovelace Research Scholarship; UGAR Conference Grant, Dartmouth College
 \end{itemize}
 
 \section{Teaching, Service, and Open Source}
