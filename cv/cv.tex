@@ -9,10 +9,10 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-0.6em}\rule{\textwidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\titlespacing*{\section}{0pt}{0.8em}{0.45em}
 \titleformat{\subsection}{\normalsize\itshape}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{0.4em}{0.1em}
-\setlist[itemize]{leftmargin=1.2em, itemsep=0.05em, topsep=0.2em, after=\vspace{0.4em}}
+\titlespacing*{\subsection}{0pt}{0.25em}{0.05em}
+\setlist[itemize]{leftmargin=1.2em, itemsep=0em, topsep=0.15em, after=\vspace{0.3em}}
 
 \newcommand{\entry}[4]{%
   \textbf{#1} \hfill #2 \\
@@ -31,7 +31,7 @@
 \end{center}
 
 \section{Research Interests}
-Machine learning on graphs, particularly the expressiveness of graph neural networks and the use of large language models for graph-structured problems; interdisciplinary engineering applications, including generative AI for healthcare.
+Machine learning on graphs, including the expressiveness of graph neural networks and the structural reasoning of large language models; data and video infrastructure for physical AI and autonomous systems.
 
 \section{Education}
 \entry{Dartmouth College, Thayer School of Engineering}{2021 -- 2025}{B.E., Computer Science}{Hanover, NH}
@@ -39,13 +39,12 @@ GPA: 3.93/4.00. Six-time Merit Citation recipient (top 2.4\%).\\
 Thesis: \textit{Counting Substructures with Large Language Models and Graph Neural Networks}. Published at ACM SIGKDD 2024 (KDD 2024).
 
 \section{Publications}
-L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Models on Graphs: Can They Count Substructures? In \textit{Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024. Presented in Barcelona, Spain.
+L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Models on Graphs: Can They Count Substructures? In \textit{Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024.
 
 \section{Research Experience}
 \entry{Department of Computer Science, Dartmouth College}{2023 -- 2025}{Honors Thesis Researcher; advised by Professor Yujun Yan}{Hanover, NH}
 \begin{itemize}
-  \item Studied how large language models use structural information encoded in prompts to count graph substructures, a central test of expressiveness, and benchmarked them against graph neural networks on substructure counting, node classification, and graph classification.
-  \item Extended the work to retrieval-augmented generation for transforming medical-textbook content into graph-based representations.
+  \item Studied how large language models use structural information in prompts to count graph substructures, a central test of expressiveness, benchmarking them against graph neural networks on counting and classification tasks; extended the work to retrieval-augmented generation for building graphs from medical-textbook content.
 \end{itemize}
 
 \entry{Jacobson Lab, Geisel School of Medicine, Dartmouth College}{2022 -- 2023}{James O. Freedman Presidential Scholar; advised by Professor Nicholas Jacobson}{Hanover, NH}
@@ -55,18 +54,27 @@ L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Mode
 
 \section{Professional Experience}
 \entry{Nuro}{2025 -- Present}{Software Engineer, AI Platform}{Mountain View, CA}
+\subsection{Real-time video infrastructure}
 \begin{itemize}
-  \item Led the initial bring-up of the log-snapshot and data-ingestion modules on the dual-Thor compute platform, a prerequisite for the company's primary deployment milestone.
-  \item Designed a shared pre-encoded ingestion path for snapshot and blackbox consumers, eliminating a projected 120\,MB/s of redundant PCIe bandwidth; modeled fleet-scale storage growth (up to 11\,TB per month at 1{,}000 vehicles) and built validation tooling adopted by all onboard module owners.
-  \item Built a network-measurement pipeline (BigQuery, Dataflow, Airflow) and emulated test environment that identified cellular throttling as a principal risk to fleet deployment.
-  \item Designed a per-camera compressed ring buffer with incremental cloud delivery, achieving first-record latency below 200\,ms within 4\% of the module memory budget.
-  \item Developed a GPU-accelerated simulation-replay scheduler running 500 scenarios per engine instance in parallel, integrating logged-data replay for model validation against ground truth.
-  \item Designed a synchronized eight-camera streaming and review system (C++, Go, Python, LiveKit), reducing median segment size sixfold (1.5\,MB to 250\,KB) to meet a 950\,kbps uplink budget.
+  \item Architected and shipped an on-demand multi-camera streaming and playback platform from prototype to production across onboard (C++, CUDA, Go), cloud (Python, LiveKit, GCS, Firestore), and React/TypeScript web components, delivering synchronized eight-camera clips for operator incident review.
+  \item Drove the codec architecture through two production pivots (NVENC, VP8, then hardware-accelerated H.264), eliminating redundant onboard encoding and raising GPU utilization above 95\%; reduced median HLS segment size sixfold (1.5\,MB to 250\,KB) to fit a cellular uplink budget of approximately 950\,kbps.
+  \item Designed a per-camera compressed ring buffer with incremental delivery from object storage (GCS), achieving sub-200\,ms startup within 4\% of the module memory budget.
+\end{itemize}
+\subsection{Fleet data and telemetry for physical AI}
+\begin{itemize}
+  \item Led the initial bring-up of the real-time communication and log-snapshot modules on the next-generation dual-Thor compute platform, unblocking the company's primary deployment milestone.
+  \item Designed a shared pre-encoded H.264 ingestion path for streaming, log-snapshot, and blackbox consumers, eliminating a projected 120\,MB/s of PCIe bandwidth; modeled fleet-scale storage (up to 11\,TB per month at 1{,}000 vehicles) and built validation tooling adopted by all onboard module owners.
+  \item Built a network-measurement pipeline (BigQuery, Dataflow, Airflow) and emulated tests that identified cellular throttling as a major fleet-deployment risk; produced dead-zone heatmaps for route planning.
+\end{itemize}
+\subsection{Simulation and model-validation tooling}
+\begin{itemize}
+  \item Built GPU-backed simulation-replay scheduling running 500 scenarios per engine instance across parallel cloud workers (Kubernetes, Docker).
+  \item Integrated logged-data replay with simulation and playback, enabling machine-learning and autonomy teams, and non-engineers via the web app, to validate model behavior against ground truth.
 \end{itemize}
 
 \entry{Uber Technologies}{2023 -- 2024}{Software Engineer; Kleiner Perkins Engineering Fellow}{San Francisco, CA}
 \begin{itemize}
-  \item Rider Foundations (2024): contributed to the GraphQL re-architecture of the rider application backend; automated resolver-stub generation and linting in Bazel, reducing developer time by 70\%; merged upstream contributions to gqlgen.
+  \item Rider Foundations (2024): contributed to the GraphQL re-architecture of the rider backend; automated resolver-stub generation and linting in Bazel, cutting developer time by 70\%.
   \item Rider Engineering Core (2023): designed a concurrent API spanning four services in Go for profile-based home-screen personalization, reducing latency by 70\% at tens of thousands of queries per second.
 \end{itemize}
 
@@ -74,22 +82,19 @@ L.~Nguyen and Y.~Yan. Evaluating the Structural Awareness of Large Language Mode
 
 \brief{Coverbase}{2025}{Developer}{Benchmarked AI models for third-party risk-management assessments.}
 
-\brief{Homebase (Y Combinator W21)}{Summer 2022}{Full-Stack Engineering and Operations Intern}{Reduced installment-calculator runtime by 50\% and automated workflows for a 20-person operations team.}
+\brief{Homebase (Y Combinator W21)}{Summer 2022}{Full-Stack Engineering and Operations Intern}{Cut installment-calculator runtime by 50\% and automated workflows for a 20-person operations team.}
 
 \section{Honors and Awards}
 \begin{itemize}
   \award{CRA Outstanding Undergraduate Researcher Award, Honorable Mention}{2024 -- 2025}
   \award{Dartmouth Society of Engineers Prize, Thayer School of Engineering (B.E.\ capstone team)}{2025}
   \award{Young Researcher, 12th Heidelberg Laureate Forum; one of 200 selected worldwide}{2025}
-  \award{Bain Capital Ventures Engineering Fellow}{2025}
   \award{Neukom Institute and ACM Travel Awards, to present at KDD 2024 in Barcelona}{2024}
-  \award{Kleiner Perkins Engineering Fellow}{2023}
+  \item Engineering Fellow, Bain Capital Ventures (2025) and Kleiner Perkins (2023)
   \award{Grace Hopper Celebration Scholar}{2023}
   \award{James O.\ Freedman Presidential Scholar, Dartmouth College}{2022 -- 2023}
-  \award{William H.\ Neukom 1964 Scholar Award, Dartmouth College}{2022}
-  \award{Google Computer Science Research Mentorship Program (CSRMP)}{2022}
-  \item Lovelace Research Scholarship; UGAR Conference Grant, Dartmouth College
-  \item Jane Street INSIGHT Program, Quantitative Trading Track
+  \award{William H.\ Neukom 1964 Scholar Award; Google CS Research Mentorship Program (CSRMP)}{2022}
+  \item Jane Street INSIGHT (Quantitative Trading); Lovelace Research Scholarship; UGAR Conference Grant
 \end{itemize}
 
 \section{Teaching, Service, and Open Source}
